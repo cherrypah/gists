@@ -9,6 +9,8 @@ USER_AGENT=" "       # Custom UA
 SALT=" "             # Секретная соль (должна совпадать при генерации ключа)
 HEALTH_WAIT=3        # Сколько секунд ждать после старта для проверки
 REQUIRE_SHA256=true  # true = строго требовать файл .sha256 на сервере
+# Linux echo -n "aa:bb:cc:dd:ee:ff_salt_$(date -u +%Y-%m-%d)" | sha256sum | cut -c1-10
+# PowerShell $s="aa:bb:cc:dd:ee:ff_salt_$(Get-Date (Get-Date).ToUniversalTime() -f 'yyyy-MM-dd')"; ([BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes($s))) -replace '-').ToLower().Substring(0,10)
 # =============================================
 
 BACKUP_PATH="${BIN_PATH}.bak"
